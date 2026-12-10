@@ -2,7 +2,7 @@ import { AppSettings, GenerateOptions, ProviderAdapter, ProviderId } from '../ty
 import { anthropicAdapter } from './anthropic';
 import { openaiAdapter } from './openai';
 import { geminiAdapter } from './gemini';
-import { copilotAdapter } from './copilot';
+import { metaAdapter } from './meta';
 import { classifyApiError, ProviderErrorDetails } from './base';
 import { generateSimulatedResponse } from './simulation';
 import { fetchLiveTopicSignals } from '../utils/liveTopicResearch';
@@ -11,7 +11,7 @@ export const PROVIDERS_MAP: Record<ProviderId, ProviderAdapter> = {
   gemini: geminiAdapter,
   anthropic: anthropicAdapter,
   openai: openaiAdapter,
-  copilot: copilotAdapter,
+  meta: metaAdapter,
 };
 
 export interface RouterExecutionResult<T> {
@@ -102,7 +102,7 @@ export async function executeWithFallback<T>(
     }
 
     throw new Error(
-      'No AI provider is enabled with a valid API key. Please visit the Settings page to configure at least one provider (Gemini, OpenAI, Claude, or Copilot), or enable Simulation Mode.'
+      'No AI provider is enabled with a valid API key. Please visit the Settings page to configure at least one provider (Gemini, OpenAI, Claude, or Meta AI), or enable Simulation Mode.'
     );
   }
 

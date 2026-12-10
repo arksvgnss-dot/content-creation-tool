@@ -211,8 +211,6 @@ export interface GenerationResult {
   warnings?: string[];
   usedSimulation?: boolean;
   isExistingContentRated?: boolean;
-  isDemoCaseStudy?: boolean;
-  n8nWorkflowJson?: string;
   trendScout?: TrendScoutOutput;
   platformStrategist?: PlatformStrategistOutput;
   contentArchitect?: ContentArchitectOutput;

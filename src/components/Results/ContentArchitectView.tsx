@@ -74,17 +74,27 @@ export const ContentArchitectView: React.FC<ContentArchitectViewProps> = ({
       {/* Top Banner: Idea & Format Guidance */}
       <Card
         style={{
-          borderRadius: 12,
-          background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(236, 72, 153, 0.06) 100%)',
+          borderRadius: 14,
+          background: isDarkMode
+            ? 'rgba(99, 102, 241, 0.06)'
+            : 'rgba(79, 70, 229, 0.04)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
           <div style={{ maxWidth: 820 }}>
             <Space style={{ marginBottom: 6 }} wrap>
-              <Tag color="magenta" style={{ fontWeight: 700 }}>
+              <Tag
+                style={{
+                  fontWeight: 600,
+                  borderRadius: 9999,
+                  background: isDarkMode ? 'rgba(99, 102, 241, 0.16)' : 'rgba(79, 70, 229, 0.09)',
+                  border: '1px solid rgba(99, 102, 241, 0.25)',
+                  color: isDarkMode ? '#a5b4fc' : '#4f46e5',
+                }}
+              >
                 {data.format}
               </Tag>
-              <Tag color="blue">Production Blueprint</Tag>
+              <Tag style={{ borderRadius: 9999, fontWeight: 500 }}>Production Blueprint</Tag>
             </Space>
             <Title level={4} style={{ margin: '4px 0 6px 0' }}>
               {data.idea}
@@ -107,14 +117,13 @@ export const ContentArchitectView: React.FC<ContentArchitectViewProps> = ({
       {/* Primary Hook & A/B Variations */}
       <Card
         style={{
-          borderRadius: 12,
-          borderColor: 'rgba(236, 72, 153, 0.3)',
+          borderRadius: 14,
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
           <Space>
-            <ThunderboltOutlined style={{ color: '#ec4899', fontSize: 18 }} />
-            <Title level={5} style={{ margin: 0, color: isDarkMode ? '#f472b6' : '#db2777' }}>
+            <ThunderboltOutlined style={{ color: '#6366f1', fontSize: 17 }} />
+            <Title level={5} style={{ margin: 0, color: isDarkMode ? '#a5b4fc' : '#4f46e5' }}>
               Primary Hook (First 3 Seconds / Opening Line)
             </Title>
           </Space>
@@ -126,7 +135,7 @@ export const ContentArchitectView: React.FC<ContentArchitectViewProps> = ({
             borderRadius: 10,
             background: subBoxBg,
             border: subBoxBorder,
-            borderLeft: '4px solid #ec4899',
+            borderLeft: '3px solid #6366f1',
             fontSize: 16,
             fontWeight: 600,
             lineHeight: 1.5,
@@ -276,7 +285,16 @@ export const ContentArchitectView: React.FC<ContentArchitectViewProps> = ({
             >
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {safeHashtags.map((tag, idx) => (
-                  <Tag key={idx} color="blue" style={{ margin: 0 }}>
+                  <Tag
+                    key={idx}
+                    style={{
+                      margin: 0,
+                      borderRadius: 9999,
+                      fontWeight: 500,
+                      background: subBoxBg,
+                      border: subBoxBorder,
+                    }}
+                  >
                     {tag.startsWith('#') ? tag : `#${tag}`}
                   </Tag>
                 ))}
@@ -312,7 +330,7 @@ export const ContentArchitectView: React.FC<ContentArchitectViewProps> = ({
           style={{ borderRadius: 12 }}
           title={
             <Space>
-              <VideoCameraOutlined style={{ color: '#8b5cf6' }} />
+              <VideoCameraOutlined style={{ color: '#6366f1' }} />
               <span>Scene-by-Scene Video Storyboard ({data.videoScenes.length} Scenes)</span>
             </Space>
           }
@@ -342,14 +360,14 @@ export const ContentArchitectView: React.FC<ContentArchitectViewProps> = ({
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
                     <Space>
-                      <Tag color="purple" style={{ fontWeight: 700, margin: 0 }}>
+                      <Tag style={{ fontWeight: 700, margin: 0, borderRadius: 9999 }}>
                         Scene {scene.sceneNumber}
                       </Tag>
-                      <Tag color="cyan" style={{ margin: 0 }}>
+                      <Tag style={{ margin: 0, borderRadius: 9999 }}>
                         {scene.durationSeconds}s
                       </Tag>
                     </Space>
-                    <Text strong style={{ fontSize: 12, color: isDarkMode ? '#f472b6' : '#db2777' }}>
+                    <Text strong style={{ fontSize: 12, color: isDarkMode ? '#a5b4fc' : '#4f46e5' }}>
                       Overlay: "{scene.onScreenText}"
                     </Text>
                   </div>
@@ -359,7 +377,7 @@ export const ContentArchitectView: React.FC<ContentArchitectViewProps> = ({
                   </Paragraph>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, fontSize: 12 }}>
                     <Text type="secondary">
-                      <SoundOutlined style={{ color: '#8b5cf6', marginRight: 4 }} />
+                      <SoundOutlined style={{ color: '#6366f1', marginRight: 4 }} />
                       <strong>Audio:</strong> {scene.audioMusicSuggestion}
                     </Text>
                     <Text type="secondary">

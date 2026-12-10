@@ -7,16 +7,16 @@
   color-scheme: light dark;
   --transition-speed: 0.25s;
 
-  /* Light Mode Palette */
-  --glass-bg-light: rgba(255, 255, 255, 0.88);
-  --glass-border-light: rgba(226, 232, 240, 0.9);
-  --glass-shadow-light: 0 10px 30px -10px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.03);
-  --glass-inner-light: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+  /* Light Mode Glass Palette — Enterprise Open-Source Frost */
+  --glass-bg-light: rgba(255, 255, 255, 0.74);
+  --glass-border-light: rgba(15, 23, 42, 0.08);
+  --glass-shadow-light: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --glass-inner-light: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
 
-  /* Modern Obsidian & Slate Dark Palette */
-  --glass-bg-dark: rgba(17, 22, 34, 0.9);
+  /* Dark Mode Glass Palette — Refined Obsidian Frost */
+  --glass-bg-dark: rgba(15, 20, 32, 0.74);
   --glass-border-dark: rgba(255, 255, 255, 0.09);
-  --glass-shadow-dark: 0 16px 40px -12px rgba(0, 0, 0, 0.65), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --glass-shadow-dark: 0 18px 44px -14px rgba(0, 0, 0, 0.7), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
   --glass-inner-dark: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
 }
 
@@ -53,16 +53,16 @@ body {
   max-width: 100%;
 }
 
-/* Ambient Apple wallpaper mesh background */
+/* Subtle restrained enterprise mesh gradient so frosted glass surfaces show depth without loud hues */
 :root:not(.dark) body,
 html:not(.dark) body,
 body:not(.dark),
 [data-theme="light"] body {
-  background-color: #f4f6fb;
+  background-color: #f1f5f9;
   background-image:
-    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.07) 0px, transparent 50%),
-    radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.06) 0px, transparent 50%);
+    radial-gradient(at 10% 5%, rgba(99, 102, 241, 0.08) 0px, transparent 48%),
+    radial-gradient(at 90% 10%, rgba(148, 163, 184, 0.14) 0px, transparent 50%),
+    radial-gradient(at 50% 95%, rgba(99, 102, 241, 0.05) 0px, transparent 50%);
   color: #0f172a;
 }
 
@@ -70,11 +70,11 @@ body:not(.dark),
 html.dark body,
 body.dark,
 [data-theme="dark"] body {
-  background-color: #090c14;
+  background-color: #080b12;
   background-image:
-    radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.14) 0px, transparent 45%),
-    radial-gradient(at 85% 20%, rgba(168, 85, 247, 0.11) 0px, transparent 45%),
-    radial-gradient(at 50% 90%, rgba(14, 165, 233, 0.09) 0px, transparent 50%);
+    radial-gradient(at 18% 12%, rgba(99, 102, 241, 0.12) 0px, transparent 45%),
+    radial-gradient(at 85% 20%, rgba(51, 65, 85, 0.18) 0px, transparent 48%),
+    radial-gradient(at 50% 90%, rgba(30, 41, 59, 0.25) 0px, transparent 50%);
   color: #f8fafc;
 }
 
@@ -319,16 +319,16 @@ body:not(.dark) .header-provider-pill-name,
 :root:not(.dark) .apple-button-primary,
 body:not(.dark) .apple-button-primary,
 [data-theme="light"] .apple-button-primary {
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #7c3aed 100%) !important;
-  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.32), inset 0 1px 0 0 rgba(255, 255, 255, 0.3) !important;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+  box-shadow: 0 4px 12px 0 rgba(79, 70, 229, 0.24), inset 0 1px 0 0 rgba(255, 255, 255, 0.25) !important;
 }
 
 .dark .apple-button-primary,
 html.dark .apple-button-primary,
 body.dark .apple-button-primary,
 [data-theme="dark"] .apple-button-primary {
-  background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%) !important;
-  box-shadow: 0 4px 20px 0 rgba(99, 102, 241, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.3) !important;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+  box-shadow: 0 4px 16px 0 rgba(79, 70, 229, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.22) !important;
 }
 
 .apple-button-primary:hover {
@@ -421,18 +421,18 @@ body.dark .apple-gradient-text,
 :root:not(.dark) .apple-pill-badge,
 body:not(.dark) .apple-pill-badge,
 [data-theme="light"] .apple-pill-badge {
-  background: rgba(79, 70, 229, 0.08);
-  border: 1px solid rgba(79, 70, 229, 0.18);
-  color: #4f46e5;
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #334155;
 }
 
 .dark .apple-pill-badge,
 html.dark .apple-pill-badge,
 body.dark .apple-pill-badge,
 [data-theme="dark"] .apple-pill-badge {
-  background: rgba(99, 102, 241, 0.2);
-  border: 1px solid rgba(129, 140, 248, 0.35);
-  color: #c7d2fe;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #cbd5e1;
 }
 
 /* Modals and Drawers Frosted Glass */

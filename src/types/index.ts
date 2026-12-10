@@ -5,7 +5,8 @@ export type SocialPlatform =
   | 'Twitter'
   | 'TikTok'
   | 'Facebook'
-  | 'Threads';
+  | 'Threads'
+  | 'Reddit';
 
 export type ContentGoal =
   | 'Awareness'

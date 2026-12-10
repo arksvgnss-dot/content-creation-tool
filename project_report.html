@@ -638,13 +638,16 @@
   <!-- Action Bar (Screen Only) -->
   <div class="action-bar">
     <div class="brand-group">
-      <div class="brand-badge">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
-          <path d="M13 2L3 14h7v8l11-12h-8z"/>
+      <div class="brand-badge" style="background: transparent; box-shadow: none; padding: 0;">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+          <rect x="12" y="12" width="40" height="40" rx="10" stroke="#818cf8" stroke-opacity="0.28" stroke-width="1.5"/>
+          <path d="M32 16L35.8 28.2L48 32L35.8 35.8L32 48L28.2 35.8L16 32L28.2 28.2L32 16Z" fill="#ffffff"/>
+          <circle cx="46" cy="18" r="2.6" fill="#38bdf8"/>
         </svg>
       </div>
       <div class="brand-info">
-        <h1>Content Creation Tool</h1>
+        <h1>Content Creation Studio</h1>
         <span>Project Report &amp; System Architecture Specification</span>
       </div>
     </div>
@@ -666,9 +669,12 @@
     <div class="page">
       <div class="cover-container">
         <div class="cover-top">
-          <div class="cover-logo">
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
-              <path d="M13 2L3 14h7v8l11-12h-8z"/>
+          <div class="cover-logo" style="background: transparent; border: none; box-shadow: 0 14px 32px rgba(30, 27, 75, 0.28);">
+            <svg width="84" height="84" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+              <rect x="12" y="12" width="40" height="40" rx="10" stroke="#818cf8" stroke-opacity="0.3" stroke-width="1.5"/>
+              <path d="M32 16L35.8 28.2L48 32L35.8 35.8L32 48L28.2 35.8L16 32L28.2 28.2L32 16Z" fill="#ffffff"/>
+              <circle cx="46" cy="18" r="2.6" fill="#38bdf8"/>
             </svg>
           </div>
           <div class="cover-pill">Autonomous Multi-Agent Content Studio</div>
@@ -676,7 +682,7 @@
         </div>
 
         <div>
-          <h1 class="cover-title">Content Creation Tool</h1>
+          <h1 class="cover-title">Content Creation Studio</h1>
           <div class="cover-divider"></div>
           <p class="cover-description">
             Comprehensive engineering report covering application architecture, 5-agent content orchestration, zero-key live web search grounding, Job Seeker AI Resume Assist, client-side AES-GCM key encryption, and Vercel cloud deployment readiness.
@@ -861,7 +867,7 @@
               <td><strong>Settings &amp; Models</strong></td>
               <td><code>/settings</code></td>
               <td>Provider Priority, Connection Tester, Search &amp; Simulation Toggles</td>
-              <td>BYOK key configuration (Gemini, OpenAI, Claude, Copilot), model selection, fallback ordering, AES-GCM encrypted storage &amp; purge control.</td>
+              <td>BYOK key configuration (Gemini, OpenAI, Claude, Meta AI), model selection, fallback ordering, AES-GCM encrypted storage &amp; purge control.</td>
             </tr>
             <tr>
               <td><strong>Architecture &amp; Guides</strong></td>
@@ -924,7 +930,7 @@
             <tr>
               <td><strong>PlatformStrategist</strong><br><code>platformStrategist.ts</code></td>
               <td>Phase 2a (Parallel)</td>
-              <td>Ranks chosen channels (Instagram, LinkedIn, YouTube, X, TikTok) with audience match, format recommendations, and whitespace positioning.</td>
+              <td>Ranks chosen channels (Instagram, LinkedIn, YouTube, X, Reddit, TikTok) with audience match, format recommendations, and whitespace positioning.</td>
             </tr>
             <tr>
               <td><strong>TimingOptimizer</strong><br><code>timingOptimizer.ts</code></td>
@@ -952,7 +958,7 @@
               <span class="badge badge-primary">Live Inference</span>
             </div>
             <p class="card-text">
-              <code>router.ts</code> routes across Gemini (<code>gemini-2.5-flash</code>), OpenAI, Claude, and Copilot/GitHub Models. Gemini search grounding automatically omits <code>responseMimeType: 'application/json'</code> when tool search is active to prevent HTTP 400 errors, retries without tools if unsupported, and skips retries on <code>400/401/403/404</code> auth/model faults.
+              <code>router.ts</code> routes across Gemini (<code>gemini-2.5-flash</code>), OpenAI, Claude, and Meta AI (Llama). Gemini search grounding automatically omits <code>responseMimeType: 'application/json'</code> when tool search is active to prevent HTTP 400 errors, retries without tools if unsupported, and skips retries on <code>400/401/403/404</code> auth/model faults.
             </p>
           </div>
           <div class="card">

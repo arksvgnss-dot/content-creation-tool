@@ -1,8 +1,8 @@
 import { ZodSchema } from 'zod';
 
-export type ProviderId = 'anthropic' | 'openai' | 'gemini' | 'copilot';
+export type ProviderId = 'anthropic' | 'openai' | 'gemini' | 'meta';
 
-export const ALL_PROVIDER_IDS: ProviderId[] = ['gemini', 'openai', 'anthropic', 'copilot'];
+export const ALL_PROVIDER_IDS: ProviderId[] = ['gemini', 'openai', 'anthropic', 'meta'];
 
 export interface ProviderModelOption {
   label: string;
@@ -16,7 +16,7 @@ export interface ProviderConfig {
   apiKey: string; // Plaintext when in-memory, encrypted when in localStorage
   model: string;
   customModel?: string;
-  endpoint?: string; // Optional custom endpoint for Azure / Copilot / GitHub Models
+  endpoint?: string; // Optional custom endpoint for Meta Llama / compatible API gateways
   supportsLiveSearch: boolean;
 }
 

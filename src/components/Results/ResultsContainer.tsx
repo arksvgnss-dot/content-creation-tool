@@ -94,7 +94,18 @@ export const ResultsContainer: React.FC<ResultsContainerProps> = ({
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
           <SafetyCertificateOutlined /> Rating & Engagement
           {result.engagementPredictor && (
-            <Tag color="cyan" style={{ borderRadius: 9999, margin: 0, padding: '0 8px', fontSize: 11, fontWeight: 700 }}>
+            <Tag
+              style={{
+                borderRadius: 9999,
+                margin: 0,
+                padding: '0 8px',
+                fontSize: 11,
+                fontWeight: 700,
+                background: 'rgba(99, 102, 241, 0.12)',
+                border: '1px solid rgba(99, 102, 241, 0.28)',
+                color: '#6366f1',
+              }}
+            >
               {result.engagementPredictor.overallScore}/100
             </Tag>
           )}
@@ -171,8 +182,17 @@ export const ResultsContainer: React.FC<ResultsContainerProps> = ({
                 <span>{result.input.goal}</span>
               </Text>
               {result.providerUsed && (
-                <Tag color="purple" style={{ borderRadius: 9999, fontSize: 11, fontWeight: 600 }}>
-                  Via {result.providerUsed.toUpperCase()}
+                <Tag
+                  style={{
+                    borderRadius: 9999,
+                    fontSize: 11,
+                    fontWeight: 600,
+                    background: 'rgba(99, 102, 241, 0.1)',
+                    border: '1px solid rgba(99, 102, 241, 0.24)',
+                    color: '#6366f1',
+                  }}
+                >
+                  Via {result.providerUsed}
                 </Tag>
               )}
             </div>
@@ -253,8 +273,15 @@ export const ResultsContainer: React.FC<ResultsContainerProps> = ({
               ].map((presetTip) => (
                 <Tag
                   key={presetTip}
-                  color="blue"
-                  style={{ cursor: 'pointer', fontSize: 11 }}
+                  style={{
+                    cursor: 'pointer',
+                    fontSize: 11,
+                    borderRadius: 9999,
+                    background: 'rgba(99, 102, 241, 0.08)',
+                    border: '1px solid rgba(99, 102, 241, 0.22)',
+                    color: '#6366f1',
+                    fontWeight: 500,
+                  }}
                   onClick={() => setFeedbackText(presetTip)}
                 >
                   + {presetTip}

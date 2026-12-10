@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { classifyApiError, withExponentialBackoff } from '../providers/base';
 import { PROVIDERS_MAP, executeWithFallback } from '../providers/router';
 import { generateSimulatedResponse } from '../providers/simulation';
+import { ALL_PLATFORMS } from '../utils/presets';
 import { z } from 'zod';
 import {
   TrendScoutOutputSchema,
@@ -17,12 +18,12 @@ import { TIMING_OPTIMIZER_SYSTEM_PROMPT } from '../skills/timingOptimizer';
 import { ENGAGEMENT_PREDICTOR_SYSTEM_PROMPT } from '../skills/engagementPredictor';
 
 describe('Provider Base & Error Classification', () => {
-  it('registers all 4 providers in PROVIDERS_MAP including copilot', () => {
+  it('registers all 4 providers in PROVIDERS_MAP including meta', () => {
     expect(PROVIDERS_MAP.gemini).toBeDefined();
     expect(PROVIDERS_MAP.openai).toBeDefined();
     expect(PROVIDERS_MAP.anthropic).toBeDefined();
-    expect(PROVIDERS_MAP.copilot).toBeDefined();
-    expect(PROVIDERS_MAP.copilot.id).toBe('copilot');
+    expect(PROVIDERS_MAP.meta).toBeDefined();
+    expect(PROVIDERS_MAP.meta.id).toBe('meta');
   });
   it('classifies 401 unauthorized errors as auth', () => {
     const error = { status: 401, message: 'Invalid API key provided' };
@@ -305,5 +306,19 @@ Trend Insights: Macro Volatility`;
     expect(validated.hook).toContain('India Today');
     expect(validated.hook).toContain('Jana Nayagan');
     expect(validated.fullScriptOrOutline).toContain('Director H Vinoth reveals');
+  });
+
+  it('includes Reddit in target platforms and evaluates Reddit distribution strategy', () => {
+    expect(ALL_PLATFORMS).toContain('Reddit');
+
+    const redditStrategy = generateSimulatedResponse({
+      system: PLATFORM_STRATEGIST_SYSTEM_PROMPT,
+      prompt: `Topic: React Security\nNiche: Software Engineering & Coding\nGoal: Awareness\nSelected Platforms: Reddit, LinkedIn`,
+      schema: PlatformStrategistOutputSchema,
+    });
+    const parsed = PlatformStrategistOutputSchema.parse(redditStrategy);
+    const redditEntry = parsed.rankedPlatforms.find((p) => p.platform === 'Reddit');
+    expect(redditEntry).toBeDefined();
+    expect(redditEntry?.reason.toLowerCase()).toContain('subreddit');
   });
 });

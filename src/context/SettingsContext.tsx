@@ -21,7 +21,7 @@ const SETTINGS_STORAGE_KEY = 'cct_settings_config_v1';
 
 const DEFAULT_SETTINGS: AppSettings = {
   activeProvider: 'gemini',
-  fallbackOrder: ['gemini', 'openai', 'anthropic', 'copilot'],
+  fallbackOrder: ['gemini', 'openai', 'anthropic', 'meta'],
   enableLiveSearch: true,
   simulationMode: false,
   providers: {
@@ -52,14 +52,14 @@ const DEFAULT_SETTINGS: AppSettings = {
       customModel: '',
       supportsLiveSearch: true,
     },
-    copilot: {
-      id: 'copilot',
-      name: 'Microsoft Copilot / GitHub Models',
+    meta: {
+      id: 'meta',
+      name: 'Meta AI (Llama)',
       enabled: false,
       apiKey: '',
-      model: 'gpt-4o',
+      model: 'Llama-4-Maverick-17B-128E-Instruct-FP8',
       customModel: '',
-      endpoint: 'https://models.inference.ai.azure.com/chat/completions',
+      endpoint: 'https://api.llama.com/compat/v1/chat/completions',
       supportsLiveSearch: false,
     },
   },
@@ -129,11 +129,13 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             }
           }
 
-          // Ensure all current providers are present in the fallback order
-          const storedFallback: ProviderId[] = Array.isArray(parsed.fallbackOrder)
+          // Ensure all current providers are present and filter out retired keys (e.g. legacy copilot)
+          const rawStoredFallback: string[] = Array.isArray(parsed.fallbackOrder)
             ? parsed.fallbackOrder
             : DEFAULT_SETTINGS.fallbackOrder;
-          const completeFallback = [...storedFallback];
+          const completeFallback: ProviderId[] = rawStoredFallback.filter((pid): pid is ProviderId =>
+            ALL_PROVIDER_IDS.includes(pid as ProviderId)
+          );
           for (const pid of ALL_PROVIDER_IDS) {
             if (!completeFallback.includes(pid)) {
               completeFallback.push(pid);
@@ -141,7 +143,9 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           }
 
           // Ensure active provider is valid and automatically point to an enabled provider
-          let finalActive: ProviderId = parsed.activeProvider || DEFAULT_SETTINGS.activeProvider;
+          let finalActive: ProviderId = ALL_PROVIDER_IDS.includes(parsed.activeProvider)
+            ? parsed.activeProvider
+            : DEFAULT_SETTINGS.activeProvider;
           if (!decryptedProviders[finalActive]?.enabled) {
             const firstEnabled = completeFallback.find((pid) => decryptedProviders[pid]?.enabled);
             if (firstEnabled) {

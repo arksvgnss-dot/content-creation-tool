@@ -3,7 +3,6 @@ import {
   SAMPLE_CV_TEXT,
   SAMPLE_JD_TEXT,
   analyzeCvJdDeterministically,
-  generateJobSeekerN8nJson,
   JobSeekerMatchOutputSchema,
 } from '../skills/jobSeekerMatch';
 
@@ -36,15 +35,5 @@ describe('Job Seeker AI Assist & CV-JD Match Scorer', () => {
     );
     expect(result.executiveVerdict).toContain('Emphasize n8n webhooks and MCP tooling');
     expect(result.tailoredSummary).toContain('Emphasize n8n webhooks and MCP tooling');
-  });
-
-  it('generates valid import-ready n8n workflow JSON for job application tracking', () => {
-    const jsonStr = generateJobSeekerN8nJson('AI Workflows Engineer', 88);
-    const parsed = JSON.parse(jsonStr);
-
-    expect(parsed.name).toContain('AI Workflows Engineer');
-    expect(Array.isArray(parsed.nodes)).toBe(true);
-    expect(parsed.nodes.length).toBeGreaterThanOrEqual(4);
-    expect(parsed.connections).toBeDefined();
   });
 });

@@ -155,7 +155,7 @@ export const CreatePage: React.FC = () => {
           description={
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginTop: 4 }}>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Every workflow runs end-to-end right now with no API key needed. Add Google Gemini, OpenAI, Anthropic Claude, or Copilot keys in Settings anytime for live LLM responses.
+                Every workflow runs end-to-end right now with no API key needed. Add Google Gemini, OpenAI, Anthropic Claude, or Meta AI keys in Settings anytime for live LLM responses.
               </Text>
               <Button
                 size="small"

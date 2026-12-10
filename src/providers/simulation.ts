@@ -317,6 +317,11 @@ export function simulatePlatformStrategist(
         recommendedContentType = 'Industry Analysis Post (Box Office & Digital IP Lesson)';
         audienceMatch = 'Media executives, producers, and marketing professionals';
         keyTactic = `Angle ${subject} around studio IP security, release buzz management, and audience retention.`;
+      } else if (platform === 'Reddit') {
+        reason = `Deep organic subreddit discussion around ${subject} across movie & regional cinema communities.`;
+        recommendedContentType = 'Megathread Breakdown / Fact-Checked Discussion Post';
+        audienceMatch = 'Dedicated film buffs and community moderators';
+        keyTactic = 'Follow strict subreddit self-promotion/spoiler rules and anchor posts with verified sources.';
       } else {
         reason = `High engagement channel for short reaction clips and fan discussion around ${subject}.`;
         recommendedContentType = 'Short-form Explainer + Audience Poll';
@@ -343,6 +348,11 @@ export function simulatePlatformStrategist(
       recommendedContentType = 'Thread (4-6 posts) with crisp takeaways';
       audienceMatch = 'Builders, researchers, and fast-moving communities';
       keyTactic = `Share a direct comparison on ${c2} and ask followers how they approach it.`;
+    } else if (platform === 'Reddit') {
+      reason = `High-intent community discussion and organic Google search indexing across niche subreddits for ${subject}.`;
+      recommendedContentType = 'Deep-Dive Text Breakdown / Practical Checklist Post';
+      audienceMatch = `Skeptical, detail-oriented practitioners discussing ${subject}`;
+      keyTactic = `Lead with zero-fluff value covering ${c1} in the post body and avoid overt promotional links.`;
     } else {
       reason = `Distribution channel to spark community replies around ${subject}.`;
       recommendedContentType = 'Short Explainer or Discussion Post';

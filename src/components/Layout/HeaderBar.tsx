@@ -2,12 +2,12 @@ import React from 'react';
 import { Layout, Button, Space, Tooltip } from 'antd';
 import {
   MenuOutlined,
-  ThunderboltFilled,
   ApiOutlined,
 } from '@ant-design/icons';
 import { useTheme } from '../../context/ThemeContext';
 import { useSettings } from '../../context/SettingsContext';
 import { useNavigate } from 'react-router-dom';
+import { BrandLogo } from '../Common/BrandLogo';
 
 const { Header } = Layout;
 
@@ -116,22 +116,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ onToggleMobileDrawer }) =>
             minWidth: 0,
           }}
         >
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: 10,
-              background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#ffffff',
-              boxShadow: '0 4px 12px rgba(79, 70, 229, 0.35)',
-              flexShrink: 0,
-            }}
-          >
-            <ThunderboltFilled style={{ fontSize: 17 }} />
-          </div>
+          <BrandLogo size={34} />
           <div style={{ minWidth: 0 }}>
             <span
               className="header-brand-title"
@@ -158,7 +143,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ onToggleMobileDrawer }) =>
                 whiteSpace: 'nowrap',
               }}
             >
-              Multi-Agent Marketing & Workflows
+              Enterprise Content & AI Studio
             </span>
           </div>
         </div>
@@ -206,26 +191,26 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ onToggleMobileDrawer }) =>
                 borderRadius: 9999,
                 background: !isSimOnly
                   ? isDarkMode
-                    ? 'rgba(16, 185, 129, 0.18)'
-                    : 'rgba(16, 185, 129, 0.12)'
+                    ? 'rgba(16, 185, 129, 0.14)'
+                    : 'rgba(16, 185, 129, 0.1)'
                   : isDarkMode
-                  ? 'rgba(99, 102, 241, 0.22)'
-                  : 'rgba(79, 70, 229, 0.1)',
+                  ? 'rgba(255, 255, 255, 0.06)'
+                  : 'rgba(15, 23, 42, 0.05)',
                 color: !isSimOnly
                   ? isDarkMode
                     ? '#34d399'
                     : '#059669'
                   : isDarkMode
-                  ? '#a5b4fc'
-                  : '#4f46e5',
+                  ? '#cbd5e1'
+                  : '#334155',
                 border: `1px solid ${
                   !isSimOnly
                     ? isDarkMode
-                      ? 'rgba(16, 185, 129, 0.35)'
-                      : 'rgba(16, 185, 129, 0.28)'
+                      ? 'rgba(16, 185, 129, 0.3)'
+                      : 'rgba(16, 185, 129, 0.25)'
                     : isDarkMode
-                    ? 'rgba(129, 140, 248, 0.35)'
-                    : 'rgba(79, 70, 229, 0.22)'
+                    ? 'rgba(255, 255, 255, 0.12)'
+                    : 'rgba(15, 23, 42, 0.1)'
                 }`,
               }}
             >
@@ -234,10 +219,10 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ onToggleMobileDrawer }) =>
                   width: 5,
                   height: 5,
                   borderRadius: '50%',
-                  backgroundColor: !isSimOnly ? '#10b981' : '#818cf8',
+                  backgroundColor: !isSimOnly ? '#10b981' : '#6366f1',
                 }}
               />
-              {!isSimOnly ? 'Live' : 'Demo Ready'}
+              {!isSimOnly ? 'Live' : 'Zero-Key'}
             </span>
           </div>
         </Tooltip>

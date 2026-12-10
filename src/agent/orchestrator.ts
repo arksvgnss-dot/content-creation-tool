@@ -6,7 +6,6 @@ import { runPlatformStrategist } from '../skills/platformStrategist';
 import { runContentArchitect } from '../skills/contentArchitect';
 import { runTimingOptimizer } from '../skills/timingOptimizer';
 import { runEngagementPredictor } from '../skills/engagementPredictor';
-import { generateN8nWorkflowJson } from '../utils/exportUtils';
 
 export interface OrchestrationCallbacks {
   onProgress?: (progress: SkillProgressState, errors: SkillErrorState) => void;
@@ -130,7 +129,6 @@ export async function runFullCampaignOrchestrator(
 
     notify();
     finalizeMetadata();
-    generationResult.n8nWorkflowJson = generateN8nWorkflowJson(generationResult);
     return generationResult;
   }
 
@@ -225,7 +223,6 @@ export async function runFullCampaignOrchestrator(
 
   notify();
   finalizeMetadata();
-  generationResult.n8nWorkflowJson = generateN8nWorkflowJson(generationResult);
   return generationResult;
 }
 
@@ -272,6 +269,5 @@ export async function retrySingleSkill(
     }
   }
 
-  updated.n8nWorkflowJson = generateN8nWorkflowJson(updated);
   return updated;
 }

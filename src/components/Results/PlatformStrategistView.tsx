@@ -110,8 +110,8 @@ export const PlatformStrategistView: React.FC<PlatformStrategistViewProps> = ({
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <PlatformIcon platform={platform.platform} size={22} showTag />
-                    <Tag color="geekblue" style={{ fontWeight: 700, borderRadius: 12 }}>
+                    <PlatformIcon platform={platform.platform} size={18} showTag />
+                    <Tag style={{ fontWeight: 600, borderRadius: 9999, margin: 0 }}>
                       Rank #{platform.rank}
                     </Tag>
                   </div>
