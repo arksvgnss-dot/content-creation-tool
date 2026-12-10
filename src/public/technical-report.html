@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Architecture Report - Content Creation Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-medium: #6366f1;
+      --primary-light: #eef2ff;
+      --accent: #0ea5e9;
+      --accent-emerald: #10b981;
+      --surface-slate: #f8fafc;
+      --ink-dark: #0f172a;
+      --ink-muted: #475569;
+      --border-color: rgba(15, 23, 42, 0.12);
+      --page-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #eef2f6;
+      font-family: var(--font-sans);
+      color: var(--ink-dark);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .action-bar {
+      background: #ffffff;
+      padding: 14px 30px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-info h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-info span {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.82rem;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-medium) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .document-wrapper {
+      max-width: 210mm;
+      margin: 34px auto;
+    }
+
+    .page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      padding: 20mm 18mm 16mm 18mm;
+      box-shadow: var(--page-shadow);
+      margin-bottom: 26px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .page-content {
+      flex-grow: 1;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5px solid var(--border-color);
+      padding-top: 9px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .page-footer .footer-org {
+      color: var(--primary);
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .doc-title-category {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--primary-medium);
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: block;
+      font-family: var(--font-mono);
+    }
+
+    h2.section-header {
+      color: var(--ink-dark);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      border-bottom: 2.5px solid var(--ink-dark);
+      padding-bottom: 7px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    h2.section-header span.page-num {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    h3.sub-section-header {
+      color: var(--primary);
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-top: 13px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    h3.sub-section-header::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 14px;
+      background: var(--primary-medium);
+      border-radius: 2px;
+    }
+
+    p.lead-text {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    p.body-text {
+      font-size: 0.8rem;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: var(--surface-slate);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+
+    .card-title {
+      color: var(--ink-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-text {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Cover */
+    .cover-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22mm 8mm 10mm 8mm;
+      text-align: center;
+      position: relative;
+    }
+
+    .cover-container::before {
+      content: "";
+      position: absolute;
+      top: -20mm;
+      left: -18mm;
+      right: -18mm;
+      height: 9px;
+      background: linear-gradient(90deg, #090c14 0%, var(--primary) 50%, #090c14 100%);
+    }
+
+    .cover-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover-pill {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+
+    .cover-subtitle {
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .cover-title {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+    }
+
+    .cover-divider {
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      margin: 12px auto 16px auto;
+      border-radius: 2px;
+    }
+
+    .cover-description {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 530px;
+      margin: 0 auto;
+      line-height: 1.58;
+    }
+
+    .cover-tags {
+      margin-top: 16px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .cover-meta {
+      border-top: 1.5px solid var(--border-color);
+      padding-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: left;
+      gap: 14px;
+    }
+
+    .meta-item {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+    }
+
+    .meta-item strong {
+      color: var(--primary);
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      margin-bottom: 2px;
+    }
+
+    /* Tables */
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .doc-table th, .doc-table td {
+      border: 1px solid var(--border-color);
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      text-align: left;
+      line-height: 1.38;
+      vertical-align: top;
+    }
+
+    .doc-table th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.73rem;
+    }
+
+    .doc-table tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.018);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+    }
+
+    .badge-primary {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge-neutral {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+    }
+
+    .badge-success {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+    }
+
+    /* Code */
+    code {
+      font-family: var(--font-mono);
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 0.69rem;
+      color: var(--primary);
+      word-break: break-word;
+    }
+
+    pre {
+      background: #0b0f19;
+      border-left: 3px solid var(--primary-medium);
+      padding: 8px 11px;
+      border-radius: 0 6px 6px 0;
+      overflow-x: auto;
+      margin: 6px 0 10px 0;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.65rem;
+      color: #e2e8f0;
+      line-height: 1.42;
+      white-space: pre;
+    }
+
+    /* Diagrams */
+    .flow-diagram {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px;
+      background: var(--surface-slate);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 6px 0;
+    }
+
+    .flow-node {
+      border: 1.5px solid var(--primary);
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      flex: 1;
+    }
+
+    .flow-node span {
+      display: block;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 0.63rem;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .flow-arrow {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .banner {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 8px 0;
+      border-left: 4px solid var(--primary-medium);
+    }
+
+    .banner-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #a5b4fc;
+      margin-bottom: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .banner-text {
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    ul.tech-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul.tech-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.76rem;
+      margin-bottom: 5px;
+      color: var(--ink-dark);
+      line-height: 1.45;
+    }
+
+    ul.tech-list li::before {
+      content: "›";
+      position: absolute;
+      left: 2px;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1.15;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .action-bar {
+        display: none !important;
+      }
+
+      .document-wrapper {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      .page {
+        box-shadow: none;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: always;
+        page-break-inside: avoid;
+        padding: 16mm 14mm 14mm 14mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Action Bar -->
+  <div class="action-bar">
+    <div class="brand-group">
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+        <rect x="12" y="12" width="40" height="40" rx="10" stroke="#818cf8" stroke-opacity="0.28" stroke-width="1.5"/>
+        <path d="M32 16L35.8 28.2L48 32L35.8 35.8L32 48L28.2 35.8L16 32L28.2 28.2L32 16Z" fill="#ffffff"/>
+        <circle cx="46" cy="18" r="2.6" fill="#38bdf8"/>
+      </svg>
+      <div class="brand-info">
+        <h1>Content Creation Studio — Technical Report</h1>
+        <span>Pure Engineering Spec: Frontend, Serverless, Security, Agents &amp; API Internals</span>
+      </div>
+    </div>
+    <div>
+      <button onclick="window.print();" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save Technical PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="document-wrapper">
+
+    <!-- PAGE 1: TECHNICAL COVER -->
+    <div class="page">
+      <div class="cover-container">
+        <div class="cover-top">
+          <svg width="84" height="84" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="filter: drop-shadow(0 12px 24px rgba(30,27,75,0.28));">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+            <rect x="12" y="12" width="40" height="40" rx="10" stroke="#818cf8" stroke-opacity="0.3" stroke-width="1.5"/>
+            <path d="M32 16L35.8 28.2L48 32L35.8 35.8L32 48L28.2 35.8L16 32L28.2 28.2L32 16Z" fill="#ffffff"/>
+            <circle cx="46" cy="18" r="2.6" fill="#38bdf8"/>
+          </svg>
+          <div class="cover-pill">/technical-report.html</div>
+          <div class="cover-subtitle">System Engineering &amp; Code-Level Architecture</div>
+        </div>
+
+        <div>
+          <h1 class="cover-title">Technical Report</h1>
+          <div class="cover-divider"></div>
+          <p class="cover-description">
+            In-depth technical specification of <strong>Content Creation Studio</strong>: frontend React architecture, stateless serverless proxy design, zero-database storage strategy, Web Crypto AES-GCM key vault, Zod-validated skill pipelines, inter-agent data contracts, and multi-provider HTTP adapters.
+          </p>
+          <div class="cover-tags">
+            <span class="badge badge-primary">TypeScript 5.6 + React 18</span>
+            <span class="badge badge-neutral">Zero Database (Browser Vault)</span>
+            <span class="badge badge-neutral">Web Crypto AES-GCM-256</span>
+            <span class="badge badge-success">5 Agents + Zod Repair</span>
+          </div>
+        </div>
+
+        <div class="cover-meta">
+          <div class="meta-item">
+            <strong>REPOSITORY / PACKAGE</strong>
+            content-creation-tool (ESM / Vite 5)
+          </div>
+          <div class="meta-item">
+            <strong>DEPLOYMENT TARGET</strong>
+            Vercel Edge Static + Node Serverless Function
+          </div>
+          <div class="meta-item">
+            <strong>DATABASE LAYER</strong>
+            None (Client localStorage + In-Memory TTL Cache)
+          </div>
+          <div class="meta-item">
+            <strong>DOCUMENT ROUTE &amp; DATE</strong>
+            /technical-report.html — Dec 10, 2026
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Content Creation Studio — Engineering Technical Report</span>
+        <span class="footer-org">SPEC-TECH-v1.0</span>
+      </div>
+    </div>
+
+    <!-- PAGE 2: STACK, SERVERLESS BACKEND & DATABASE STATUS -->
+    <div class="page">
+      <div class="page-content">
+        <span class="doc-title-category">Section 01</span>
+        <h2 class="section-header">
+          <span>Frontend, Backend &amp; Database Architecture</span>
+          <span class="page-num">02</span>
+        </h2>
+
+        <p class="lead-text">
+          Content Creation Studio is architected as a browser-heavy Single Page Application (SPA) paired with a minimal stateless Node.js serverless endpoint—eliminating traditional database servers completely.
+        </p>
+
+        <h3 class="sub-section-header">1. Frontend Architecture (Client SPA)</h3>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Layer</th>
+              <th style="width: 34%;">Technology / Module</th>
+              <th style="width: 42%;">Technical Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>UI Runtime</strong></td>
+              <td>React <code>^18.3.1</code>, Vite <code>^5.4.11</code></td>
+              <td>Component tree rendered inside <code>ErrorBoundary.tsx</code>, Theme &amp; Settings contexts.</td>
+            </tr>
+            <tr>
+              <td><strong>Type &amp; Styling</strong></td>
+              <td>TypeScript <code>^5.6.3</code>, Ant Design <code>^5.22.2</code></td>
+              <td>Strict compile-time checks (<code>tsconfig.json</code>) + frosted glass CSS overrides (<code>index.css</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Routing</strong></td>
+              <td>React Router DOM <code>^6.28.0</code></td>
+              <td>SPA routes: <code>/</code>, <code>/career-assist</code>, <code>/settings</code>, <code>/about</code>, and <code>/404</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Schema Guard</strong></td>
+              <td>Zod <code>^3.23.8</code></td>
+              <td>Runtime schema validation of all AI, simulation, and job-match JSON payloads.</td>
+            </tr>
+            <tr>
+              <td><strong>Local Parsers</strong></td>
+              <td><code>pdfjs-dist ^6.5.438</code>, Web Speech API</td>
+              <td>Browser-side PDF text extraction worker &amp; microphone speech dictation.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-section-header">2. Backend Layer (Stateless Serverless Proxy Only)</h3>
+        <p class="body-text">
+          There is <strong>no monolithic backend server</strong> (no Express, NestJS, Django, or GraphQL API). External AI calls dispatch straight from the browser over HTTPS. Only one lightweight stateless HTTP endpoint exists (<code>/api/live-search</code>), implemented identically across Vite dev middleware (<code>server/liveSearchPlugin.ts</code>) and Vercel Serverless Functions (<code>api/live-search.ts</code>), sharing <code>server/liveSearchCore.ts</code> solely to bypass browser CORS when fetching Google News RSS feeds.
+        </p>
+
+        <h3 class="sub-section-header">3. Database Architecture — No External Database Used</h3>
+        <div class="banner">
+          <div class="banner-title">ZERO EXTERNAL DATABASE (NO SQL / NO NOSQL SERVER)</div>
+          <div class="banner-text">
+            No PostgreSQL, MySQL, MongoDB, Firebase, or Supabase stores user data or API keys. Zero PII or credentials are persisted server-side.
+          </div>
+        </div>
+
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Browser Storage Key</th>
+              <th style="width: 22%;">Storage Medium</th>
+              <th style="width: 50%;">Stored Data &amp; Lifecycle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>cct_settings_config_v1</code></td>
+              <td><code>localStorage</code></td>
+              <td>Active provider ID, fallback order, search flags, encrypted API keys (<code>cct_enc_v1:...</code>).</td>
+            </tr>
+            <tr>
+              <td><code>cct_device_crypto_seed_v1</code></td>
+              <td><code>localStorage</code></td>
+              <td>256-bit random AES-GCM device key seed (Base64) generated via <code>crypto.getRandomValues</code>.</td>
+            </tr>
+            <tr>
+              <td><code>cct_theme_preference_v1</code></td>
+              <td><code>localStorage</code></td>
+              <td>Light or Dark theme preference string (<code>'light' | 'dark'</code>).</td>
+            </tr>
+            <tr>
+              <td><code>LIVE_CACHE</code> (Map)</td>
+              <td>In-Memory RAM</td>
+              <td>120s TTL cache inside <code>liveTopicResearch.ts</code> deduplicating web queries across 5 skills.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-footer">
+        <span>Content Creation Studio — Engineering Technical Report</span>
+        <span class="footer-org">Section 01: Stack &amp; Storage</span>
+      </div>
+    </div>
+
+    <!-- PAGE 3: SECURITY & WEB CRYPTO IMPLEMENTATION -->
+    <div class="page">
+      <div class="page-content">
+        <span class="doc-title-category">Section 02</span>
+        <h2 class="section-header">
+          <span>Security &amp; Client-Side Cryptography</span>
+          <span class="page-num">03</span>
+        </h2>
+
+        <p class="lead-text">
+          Because the app follows a Bring Your Own Key (BYOK) architecture, protecting sensitive LLM API keys inside browser storage is enforced via native Web Crypto API AES-GCM 256-bit encryption in <code>src/utils/crypto.ts</code>.
+        </p>
+
+        <h3 class="sub-section-header">AES-GCM 256-Bit Encryption Flow (<code>src/utils/crypto.ts</code>)</h3>
+        <ul class="tech-list">
+          <li><strong>Key Generation:</strong> On first write, <code>getDeviceKey()</code> generates 32 cryptographically random bytes via <code>window.crypto.getRandomValues</code> and imports a non-extractable <code>AES-GCM</code> <code>CryptoKey</code>.</li>
+          <li><strong>Unique Per-Encryption IV:</strong> Every call to <code>encryptApiKey()</code> allocates a fresh 12-byte (96-bit) Initialization Vector (<code>iv</code>) so identical keys never yield identical ciphertexts.</li>
+          <li><strong>Cipher Payload Format:</strong> Stores <code>cct_enc_v1:&lt;base64({ iv, ct })&gt;</code>; plaintext keys are only decrypted transiently inside React state memory when executing outbound <code>fetch()</code> calls.</li>
+        </ul>
+
+        <pre><code>// Actual encryption implementation from src/utils/crypto.ts
+export async function encryptApiKey(plainText: string): Promise&lt;string&gt; {
+  if (!plainText) return '';
+  const cryptoKey = await getDeviceKey();
+  if (!cryptoKey || !window.crypto?.subtle) {
+    return `${ENCRYPTED_PREFIX}b64:${btoa(encodeURIComponent(plainText))}`;
+  }
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+  const data = new TextEncoder().encode(plainText);
+  const encryptedBuffer = await window.crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: iv.buffer as ArrayBuffer },
+    cryptoKey,
+    data.buffer as ArrayBuffer
+  );
+  return `${ENCRYPTED_PREFIX}${btoa(JSON.stringify({
+    iv: bufferToBase64(iv),
+    ct: bufferToBase64(encryptedBuffer),
+  }))}`;
+}</code></pre>
+
+        <h3 class="sub-section-header">Additional Defense-in-Depth Controls</h3>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>Purge &amp; Memory Hygiene</span>
+              <span class="badge badge-success">Settings Reset</span>
+            </div>
+            <p class="card-text">
+              <code>purgeCryptoStorage()</code> wipes both <code>cct_device_crypto_seed_v1</code> and encrypted provider configs from <code>localStorage</code>. API keys are never embedded in URLs except Google Gemini's official <code>?key=</code> parameter over HTTPS.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span>Input Sanitization &amp; Error Isolation</span>
+              <span class="badge badge-primary">Runtime Safety</span>
+            </div>
+            <p class="card-text">
+              External RSS XML entities and Wikipedia HTML snippets pass through <code>decodeXmlEntities()</code> / <code>stripHtmlTags()</code> before rendering inside React JSX, while <code>ErrorBoundary.tsx</code> catches UI render faults cleanly.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Content Creation Studio — Engineering Technical Report</span>
+        <span class="footer-org">Section 02: Security &amp; Crypto</span>
+      </div>
+    </div>
+
+    <!-- PAGE 4: AGENTS & INTER-AGENT COMMUNICATION -->
+    <div class="page">
+      <div class="page-content">
+        <span class="doc-title-category">Section 03</span>
+        <h2 class="section-header">
+          <span>Multi-Agent Topology &amp; Communication</span>
+          <span class="page-num">04</span>
+        </h2>
+
+        <p class="lead-text">
+          Agents do <strong>not</strong> hold unconstrained free-form chat loops. Instead, <code>runFullCampaignOrchestrator()</code> in <code>src/agent/orchestrator.ts</code> coordinates typed deterministic state handoffs across 3 execution waves using Zod schemas.
+        </p>
+
+        <h3 class="sub-section-header">Inter-Agent Execution DAG &amp; Data Flow</h3>
+        <div class="flow-diagram">
+          <div class="flow-node">Wave 1: TrendScout<span>Outputs TrendScoutOutput</span></div>
+          <span class="flow-arrow">➔</span>
+          <div class="flow-node">Wave 2a (Parallel)<span>PlatformStrategist || TimingOptimizer</span></div>
+          <span class="flow-arrow">➔</span>
+          <div class="flow-node">Wave 2b: ContentArchitect<span>Reads Trend + Strategist</span></div>
+          <span class="flow-arrow">➔</span>
+          <div class="flow-node">Wave 3: EngagementPredictor<span>Audits ContentArchitect</span></div>
+        </div>
+
+        <h3 class="sub-section-header">How Agents Communicate in TypeScript (<code>src/agent/orchestrator.ts</code>)</h3>
+        <p class="body-text">
+          Each skill returns a strongly typed object verified by Zod. The orchestrator injects prior agent outputs directly into the structured prompt string of downstream agents, reports live UI progress via <code>onProgress</code>, supports cancellation via <code>AbortSignal</code>, and aggregates telemetry via <code>collectMeta(RouterMeta)</code>:
+        </p>
+
+        <pre><code>// Wave 1 -> Wave 2a (Parallel) -> Wave 2b -> Wave 3 orchestration
+generationResult.trendScout = await runTrendScout(input, settings, signal, collectMeta);
+
+const [stratSettled, timeSettled] = await Promise.allSettled([
+  runPlatformStrategist(input, generationResult.trendScout, settings, signal, collectMeta),
+  runTimingOptimizer(input, settings, signal, collectMeta),
+]);
+// Inject TrendScout + PlatformStrategist outputs into ContentArchitect:
+generationResult.contentArchitect = await runContentArchitect(
+  input,
+  generationResult.trendScout,
+  generationResult.platformStrategist,
+  settings,
+  signal,
+  collectMeta
+);
+// Score final plan (or raw draft in audit mode):
+const contentToScore = generationResult.contentArchitect || input.topic || input.niche;
+generationResult.engagementPredictor = await runEngagementPredictor(
+  input, contentToScore, settings, signal, collectMeta
+);</code></pre>
+
+        <h3 class="sub-section-header">Job Seeker AI Agent Workflow (<code>src/skills/jobSeekerMatch.ts</code>)</h3>
+        <p class="body-text">
+          Alongside the 5 content skills, <code>runJobSeekerMatchWorkflow()</code> runs a hybrid pipeline: first executing <code>analyzeCvJdDeterministically(cvText, jdText)</code> locally using regex skill taxonomy matching to calculate a baseline ATS percentage, then—if a live LLM key is configured—injecting that baseline check into an Executive Technical Recruiter system prompt validated against <code>JobSeekerMatchOutputSchema</code>.
+        </p>
+      </div>
+
+      <div class="page-footer">
+        <span>Content Creation Studio — Engineering Technical Report</span>
+        <span class="footer-org">Section 03: Agent Orchestration</span>
+      </div>
+    </div>
+
+    <!-- PAGE 5: HOW SKILLS ARE BUILT & JSON SCHEMA REPAIR -->
+    <div class="page">
+      <div class="page-content">
+        <span class="doc-title-category">Section 04</span>
+        <h2 class="section-header">
+          <span>Skill Anatomy, Zod Contracts &amp; JSON Repair</span>
+          <span class="page-num">05</span>
+        </h2>
+
+        <p class="lead-text">
+          Every AI capability lives as an isolated module inside <code>src/skills/</code> sharing a uniform contract: System Prompt + Input Context Builder + Zod Schema + <code>executeWithFallback()</code> execution.
+        </p>
+
+        <h3 class="sub-section-header">Standard 4-Part Skill Pattern (<code>src/skills/*.ts</code>)</h3>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Layer inside Skill File</th>
+              <th style="width: 76%;">Implementation Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. System Constant</strong></td>
+              <td>Named constant (e.g., <code>CONTENT_ARCHITECT_SYSTEM_PROMPT</code>, <code>TREND_SCOUT_SYSTEM_PROMPT</code>). Also serves as deterministic routing key inside <code>simulation.ts</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Prompt Serializer</strong></td>
+              <td>Serializes <code>ContentFormData</code> + upstream skill summaries + fetched real-time news headlines into strict key-value prompt lines + target JSON example.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Zod Contract</strong></td>
+              <td>Schemas in <code>src/types/skills.ts</code> constrain nested arrays, numeric ranges (<code>min(0).max(100)</code>), and enum strings (e.g., <code>difficulty: z.enum(['Low', 'Medium', 'High'])</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Router Dispatch</strong></td>
+              <td>Invokes <code>executeWithFallback({ system, prompt, schema, useSearch, signal, onMeta }, settings)</code> and returns typed <code>result.data</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-section-header">Deterministic LLM JSON Recovery (<code>src/utils/jsonRepair.ts</code>)</h3>
+        <p class="body-text">
+          Live LLMs occasionally emit markdown fences, trailing commas, unquoted object keys, or truncated closing braces. Every provider adapter validates raw text through <code>parseAndValidateJson(rawOutput, schema)</code>. On failure, adapters trigger one schema-correction retry before falling back:
+        </p>
+
+        <pre><code>// Excerpt from repairJson() in src/utils/jsonRepair.ts
+// 1. Clean markdown code fences &amp; chatter -> locate first '{' or '['
+// 2. Remove trailing commas before closing delimiters
+cleaned = cleaned.replace(/,\s*([}\]])/g, '$1');
+// 3. Quote unquoted object keys
+cleaned = cleaned.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+// 4. Walk characters with LIFO stack &amp; auto-close open quotes/braces/brackets
+while (stack.length &gt; 0) {
+  const token = stack.pop();
+  cleaned += token === '{' ? '}' : ']';
+}</code></pre>
+      </div>
+
+      <div class="page-footer">
+        <span>Content Creation Studio — Engineering Technical Report</span>
+        <span class="footer-org">Section 04: Skills &amp; Validation</span>
+      </div>
+    </div>
+
+    <!-- PAGE 6: API CALLS, ADAPTERS & FAULT TOLERANCE -->
+    <div class="page">
+      <div class="page-content">
+        <span class="doc-title-category">Section 05</span>
+        <h2 class="section-header">
+          <span>HTTP API Adapters, Retry &amp; Routing Internals</span>
+          <span class="page-num">06</span>
+        </h2>
+
+        <p class="lead-text">
+          All external LLM communications implement the <code>ProviderAdapter</code> interface (<code>generate()</code> and <code>testConnection()</code>) using native browser <code>fetch()</code> inside <code>src/providers/</code>.
+        </p>
+
+        <h3 class="sub-section-header">Configured Provider HTTP Endpoints</h3>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width: 17%;">Provider ID</th>
+              <th style="width: 45%;">HTTP Endpoint &amp; Auth Mechanism</th>
+              <th style="width: 38%;">Adapter-Specific Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>gemini</code><br><code>gemini.ts</code></td>
+              <td><code>generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key=...</code></td>
+              <td>Omits <code>responseMimeType</code> when <code>googleSearch</code> tools are active (avoids HTTP 400); auto-retries without tools on 400 and upgrades retired models to <code>gemini-2.5-flash</code>.</td>
+            </tr>
+            <tr>
+              <td><code>openai</code><br><code>openai.ts</code></td>
+              <td><code>https://api.openai.com/v1/chat/completions</code><br>Header: <code>Authorization: Bearer &lt;key&gt;</code></td>
+              <td>Enforces <code>response_format: { type: 'json_object' }</code> and optionally attaches OpenAI tool schema when search is active.</td>
+            </tr>
+            <tr>
+              <td><code>anthropic</code><br><code>anthropic.ts</code></td>
+              <td><code>https://api.anthropic.com/v1/messages</code><br>Headers: <code>x-api-key</code>, <code>anthropic-dangerous-direct-browser-access</code></td>
+              <td>Supports Claude <code>web_search_20250305</code> tool block; extracts and concatenates <code>type === 'text'</code> response blocks.</td>
+            </tr>
+            <tr>
+              <td><code>meta</code><br><code>meta.ts</code></td>
+              <td><code>https://api.llama.com/compat/v1/chat/completions</code><br>Header: <code>Authorization: Bearer &lt;key&gt;</code></td>
+              <td>Supports Llama 4 Maverick/Scout &amp; Llama 3.3 plus custom Gateway URLs (Groq/Together) via <code>config.endpoint</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-section-header">Retry Storm Prevention &amp; Router Timeout (<code>base.ts</code> &amp; <code>router.ts</code>)</h3>
+        <pre><code>// src/providers/base.ts — Immediate fail-fast on non-transient client errors
+if (status === 400 || status === 401 || status === 403 || status === 404 ||
+    msg.includes('api key not valid') || msg.includes('unauthorized')) {
+  throw err; // Zero wasted retries; router immediately cascades or switches to fallback
+}
+// src/providers/router.ts — 45-second per-provider AbortController timeout
+const timeoutTimer = setTimeout(() =&gt; {
+  timeoutController.abort(new Error(`Request timed out after 45 seconds on ${adapter.name}.`));
+}, 45000);</code></pre>
+
+        <p class="body-text">
+          <code>router.ts</code> respects caller-level <code>Boolean(options.useSearch)</code> so only <code>TrendScout</code> triggers web tools while downstream JSON-synthesis skills avoid redundant search overhead.
+        </p>
+      </div>
+
+      <div class="page-footer">
+        <span>Content Creation Studio — Engineering Technical Report</span>
+        <span class="footer-org">Section 05: API Calls &amp; Routing</span>
+      </div>
+    </div>
+
+    <!-- PAGE 7: ZERO-KEY LIVE WEB SEARCH & SERVERLESS PROXY -->
+    <div class="page">
+      <div class="page-content">
+        <span class="doc-title-category">Section 06</span>
+        <h2 class="section-header">
+          <span>Zero-Key Live Web Research &amp; Serverless API</span>
+          <span class="page-num">07</span>
+        </h2>
+
+        <p class="lead-text">
+          Both with and without an API key, <code>fetchLiveTopicSignals()</code> in <code>src/utils/liveTopicResearch.ts</code> grounds requests in real-time web signals with a combined 4.8s <code>AbortController</code> timeout.
+        </p>
+
+        <h3 class="sub-section-header">3-Source Concurrent Fetch Pipeline (<code>Promise.allSettled</code>)</h3>
+        <div class="flow-diagram">
+          <div class="flow-node">/api/live-search<span>Node Google News RSS + Wiki Spellcheck</span></div>
+          <span class="flow-arrow">+</span>
+          <div class="flow-node">Wikipedia API (CORS)<span>origin=* + prop=extracts (2 sentences)</span></div>
+          <span class="flow-arrow">+</span>
+          <div class="flow-node">HN Algolia API<span>Core-term title filter (&ge; 3 points)</span></div>
+        </div>
+
+        <h3 class="sub-section-header">Shared Server Handler (<code>server/liveSearchCore.ts</code> &amp; <code>api/live-search.ts</code>)</h3>
+        <p class="body-text">
+          To prevent code duplication between local Vite development (<code>liveSearchPlugin.ts</code>) and Vercel production (<code>api/live-search.ts</code>), both import <code>handleLiveSearchNodeRequest(req, res)</code> from <code>server/liveSearchCore.ts</code>:
+        </p>
+
+        <pre><code>// Progressive Query Normalization &amp; Fallback (server/liveSearchCore.ts)
+const cleaned = normalizeSearchQuery(rawQuery); // strips hyphens so "- Token" isn't boolean NOT
+const articles = await fetchGoogleNews(cleaned);
+if (articles.length &lt; 3) {
+  const wikiCanonical = await fetchWikiCanonicalQuery(tokens); // fixes typos like "Jananyagan"
+  // Merges extra RSS hits from canonical title + relaxed keyword subsets
+}</code></pre>
+
+        <h3 class="sub-section-header">Domain-Aware Zero-Key Synthesis (<code>src/providers/simulation.ts</code>)</h3>
+        <ul class="tech-list">
+          <li><strong>News-First Blueprint:</strong> When Google News articles are returned, <code>buildLiveNewsBlueprint()</code> directly attributes real publishers, headlines, and publication dates across Hooks, Video Script scenes, Structured Text bullets, and Captions.</li>
+          <li><strong>Domain Classifiers:</strong> Regex classifiers route offline/non-news fallbacks across <code>cinema</code>, <code>tech</code>, <code>finance</code>, and <code>general</code> profiles so unrelated engineering phrasing never leaks into entertainment or business topics.</li>
+          <li><strong>Vercel Production Routing:</strong> <code>vercel.json</code> configures SPA fallback <code>/((?!api/).*) -&gt; /index.html</code>, preserving <code>/api/live-search</code> serverless execution and static assets in <code>dist/</code> (including <code>/technical-report.html</code>).</li>
+        </ul>
+      </div>
+
+      <div class="page-footer">
+        <span>Content Creation Studio — Engineering Technical Report</span>
+        <span class="footer-org">Section 06: Live Search &amp; Serverless</span>
+      </div>
+    </div>
+
+    <!-- PAGE 8: LOCAL PARSERS, TESTING & VERIFICATION -->
+    <div class="page">
+      <div class="page-content">
+        <span class="doc-title-category">Section 07</span>
+        <h2 class="section-header">
+          <span>Document Parsers, Build &amp; Verification Suite</span>
+          <span class="page-num">08</span>
+        </h2>
+
+        <p class="lead-text">
+          Summary of browser-native parsing pipelines, TypeScript project compilation references, and verified Vitest automated test coverage.
+        </p>
+
+        <h3 class="sub-section-header">Browser-Native Parsing &amp; Input Subsystems</h3>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width: 26%;">Utility Module</th>
+              <th style="width: 34%;">Underlying Web / Worker API</th>
+              <th style="width: 40%;">Internal Processing Flow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>src/utils/documentParser.ts</code></td>
+              <td><code>pdfjs-dist</code> Web Worker</td>
+              <td>Reads binary <code>ArrayBuffer</code> from uploaded PDF resumes locally in browser RAM, iterates pages, extracts text items without server upload.</td>
+            </tr>
+            <tr>
+              <td><code>src/utils/urlScraper.ts</code></td>
+              <td>GitHub REST API + Public Fetch</td>
+              <td>Parses GitHub username repos/bio directly via <code>api.github.com</code> or strips HTML from portfolio/job URLs into structured text.</td>
+            </tr>
+            <tr>
+              <td><code>ContentForm.tsx</code> (Mic)</td>
+              <td>Web Speech API (<code>SpeechRecognition</code>)</td>
+              <td>Captures interim audio recognition events and streams transcribed words live into the AntD topic field with unmount cleanup.</td>
+            </tr>
+            <tr>
+              <td><code>src/utils/exportUtils.ts</code></td>
+              <td>Blob Download + <code>window.print()</code></td>
+              <td>Generates sanitized <code>.md</code> exports and triggers <code>src/print.css</code> print-friendly PDF generation hiding app chrome.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-section-header">TypeScript Project References &amp; Build Verification</h3>
+        <p class="body-text">
+          Type checking splits cleanly across <code>tsconfig.json</code> (React client under <code>src/</code>) and <code>tsconfig.node.json</code> (covering <code>vite.config.ts</code>, <code>vitest.config.ts</code>, <code>server/**/*.ts</code>, and <code>api/**/*.ts</code>). Running <code>npm run build</code> executes <code>tsc &amp;&amp; vite build</code> cleanly (exit code <code>0</code>).
+        </p>
+
+        <h3 class="sub-section-header">Verified Vitest Suite (<code>6 Files / 33 Tests Passing</code>)</h3>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width: 34%;">Test File</th>
+              <th style="width: 14%;">Count</th>
+              <th style="width: 52%;">Verified Technical Invariants</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>src/tests/crypto.test.ts</code></td>
+              <td><span class="badge badge-success">3 Pass</span></td>
+              <td>AES-GCM encryption prefixing, round-trip decryption, key purge.</td>
+            </tr>
+            <tr>
+              <td><code>src/tests/urlScraper.test.ts</code></td>
+              <td><span class="badge badge-success">2 Pass</span></td>
+              <td>Skill detection taxonomy and URL parser normalization.</td>
+            </tr>
+            <tr>
+              <td><code>src/tests/jsonRepair.test.ts</code></td>
+              <td><span class="badge badge-success">5 Pass</span></td>
+              <td>Code-fence stripping, trailing comma removal, LIFO brace repair.</td>
+            </tr>
+            <tr>
+              <td><code>src/tests/skills.test.ts</code></td>
+              <td><span class="badge badge-success">5 Pass</span></td>
+              <td>Zod schema validation across all 5 marketing agent schemas.</td>
+            </tr>
+            <tr>
+              <td><code>src/tests/jobSeekerMatch.test.ts</code></td>
+              <td><span class="badge badge-success">4 Pass</span></td>
+              <td>Deterministic CV–JD scoring, requirement gaps, feedback refinement.</td>
+            </tr>
+            <tr>
+              <td><code>src/tests/providerRouter.test.ts</code></td>
+              <td><span class="badge badge-success">14 Pass</span></td>
+              <td>Meta AI + 4-provider map, 400/401 no-retry, <code>useSearch=false</code>, Reddit ranking, Cinema &amp; React live news grounding.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-footer">
+        <span>Content Creation Studio — Engineering Technical Report</span>
+        <span class="footer-org">Section 07: Parsers &amp; Verification</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
