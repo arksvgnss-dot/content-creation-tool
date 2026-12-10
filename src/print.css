@@ -1,0 +1,71 @@
+@media print {
+  @page {
+    margin: 1.5cm;
+    size: A4 portrait;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+
+  /* Hide navigation, header, action buttons, drawers */
+  .no-print,
+  .ant-layout-sider,
+  .ant-layout-header,
+  .ant-btn,
+  .ant-tabs-nav,
+  .print-action-bar,
+  .ant-alert,
+  .ant-message,
+  .ant-notification {
+    display: none !important;
+  }
+
+  /* Expand all content containers */
+  .ant-layout,
+  .ant-layout-content {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Clean cards for paper */
+  .ant-card {
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    margin-bottom: 1.5rem !important;
+    background: #ffffff !important;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    color: #000000 !important;
+    page-break-after: avoid;
+  }
+
+  /* Code / Scripts */
+  .script-code-block {
+    border: 1px solid #e5e7eb !important;
+    background: #f9fafb !important;
+    color: #111827 !important;
+    padding: 10px !important;
+    page-break-inside: avoid;
+  }
+
+  /* Tags */
+  .ant-tag {
+    border: 1px solid #9ca3af !important;
+    color: #111827 !important;
+    background: #f3f4f6 !important;
+  }
+
+  /* Ensure links print with text */
+  a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+}
